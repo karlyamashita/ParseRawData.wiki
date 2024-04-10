@@ -38,7 +38,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 }
 ```
 
-In his while loop he is already check the first character received which is "e" so he parses that correctly. But then all hell breaks lose after that.
+In his while loop he is already checking the first character received which is "e" so he parses that correctly. But then all hell breaks loose after that.
 
 ```
 while (1)
