@@ -177,4 +177,5 @@ void UART_Parse(UartBufferStruct *msg)
 }
 ```
 
-
+Here is Docklight showing the text being sent to the STM32 and what it prints back\
+![image](https://github.com/karlyamashita/ParseRawData/assets/344712/bad92750-798e-4df7-952b-fc243604327c)
