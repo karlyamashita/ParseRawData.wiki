@@ -100,7 +100,7 @@ while (1)
 	}
 ```
 
-
+### Implementing a ring buffer
 This project uses a ring buffer that separates each string into it's own message queue so it's easier to parse.
 I receive 1 byte at a time but I also look for the LineFeed so I increment my ring buffer pointer which indicates there is a complete message to be parsed. 
 
@@ -122,7 +122,7 @@ void UART_AddByteToBuffer(UartBufferStruct *msg)
 ```
 
 
-In my main while loop I call this function. **UART_RxMessagePending** checks for new messages in the queue buffer. If it returns true then i can parse that 1 message. I use "ptr" to point to the correct queue for parsing. I do the same checks as the user. But when I encounter "P", I start using strtok_r to get each value very easily. Then it is easy to print the string just as the user wanted to show on the screen output. 
+In my main while loop I call the function **UART_Parse**. I then call **UART_RxMessagePending** which checks for new messages in the queue buffer. If it returns true then I can parse that 1 message. I use "ptr" to point to the correct queue for parsing. I do the same checks as the user. But when I encounter "P", I use **strtok_r** afterwards to get each value in between the delimiter very easily. Then it is easy to print the string just as the user wanted to show on the screen output. 
 ```
 void UART_Parse(UartBufferStruct *msg)
 {
